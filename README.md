@@ -9,7 +9,7 @@ An MCP (Model Context Protocol) server that lets Claude/LLMs check **GoDaddy dom
 This server exposes two MCP tools:
 
 - **`check_domains_availability(domains: List[str])`**: check many domains concurrently (dedupes + trims input)
-- (fallback option) **`check_domain_availability(domain: str)`**: check a single domain
+- **`check_domain_availability(domain: str)`**: check a single domain (backward compatible)
 
 ## Setup (Claude Desktop)
 
@@ -63,7 +63,7 @@ Add an entry under `mcpServers` (adjust paths + env vars):
 
 Notes:
 - The **`env` block is optional**. This server also loads environment variables from a local `.env` file.
-- If you prefer `.env`, create `GoDaddy MCP/.env` with:
+- If you prefer `.env`, create `"GoDaddy MCP"/.env` with:
 
 ```dotenv
 GODADDY_API_KEY=YOUR_KEY
